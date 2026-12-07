@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Havenize Infratech | Buy & Sell Properties</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    color: #263247;
+    background: #fff;
+}
+
+:root {
+    --navy: #10243e;
+    --gold: #c49a51;
+    --light: #f5f6f8;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #00000012;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.logo span { color: var(--gold); }
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 500;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--navy);
+    margin-left: 23px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover { color: var(--gold); }
+
+.hero {
+    min-height: 590px;
+    background:
+    linear-gradient(90deg, rgba(9,25,45,.90), rgba(9,25,45,.35)),
+    url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+    color: white;
+}
+
+.hero-content { max-width: 650px; }
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.hero h1 span { color: #e2bb76; }
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 27px;
+    background: var(--gold);
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover { background: #a77c38; }
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid white;
+    margin-left: 10px;
+}
+
+section { padding: 75px 8%; }
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    color: var(--navy);
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.section-title p { color: #777; }
+
+.services {
+    background: var(--light);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 35px 27px;
+    border-radius: 7px;
+    box-shadow: 0 5px 25px #00000009;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 30px #00000016;
+}
+
+.card .icon {
+    font-size: 36px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    color: var(--navy);
+    margin-bottom: 13px;
+    font-size: 21px;
+}
+
+.card p {
+    color: #777;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.about h2 {
+    color: var(--navy);
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: #666;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.why {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+}
+
+.why h2 { font-size: 32px; margin-bottom: 35px; }
+
+.why .grid { text-align: center; }
+
+.why .card {
+    background: #1a3554;
+    color: white;
+}
+
+.why .card h3 { color: #e2bb76; }
+.why .card p { color: #d0d8e1; }
+
+.contact {
+    background: var(--light);
+}
+
+.contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact-info h3 {
+    color: var(--navy);
+    font-size: 24px;
+    margin-bottom: 22px;
+}
+
+.contact-info p {
+    margin-bottom: 20px;
+    line-height: 1.8;
+    color: #555;
+}
+
+.contact-form {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.contact-form textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+.contact-form button { width: 100%; }
+
+footer {
+    background: #0a192b;
+    color: white;
+    padding: 35px 8%;
+    text-align: center;
+}
+
+footer p {
+    color: #bdc6d1;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #25d366;
+    color: white;
+    padding: 14px 19px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    z-index: 200;
+    box-shadow: 0 4px 15px #0003;
+}
+
+@media(max-width:850px) {
+    header { flex-direction: column; gap: 15px; }
+    nav { text-align: center; }
+    nav a { margin: 7px; display: inline-block; }
+    .grid { grid-template-columns: repeat(2,1fr); }
+    .about, .contact-wrap { grid-template-columns: 1fr; }
+}
+
+@media(max-width:550px) {
+    .grid { grid-template-columns: 1fr; }
+    section { padding: 55px 6%; }
+    .hero { min-height: 520px; padding: 50px 7%; }
+    .hero p { font-size: 16px; }
+    .btn-outline { margin: 12px 0 0; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        HAVENIZE <span>INFRATECH</span>
+        <small>PRIVATE LIMITED</small>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>Find Your Place.<br>
+        <span>Build Your Future.</span></h1>
+
+        <p>
+        Your trusted partner in property buying and selling.
+        We make real estate transactions simpler, smarter
+        and more convenient.
+        </p>
+
+        <a href="#contact" class="btn">Buy a Property</a>
+        <a href="#contact" class="btn btn-outline">Sell Your Property</a>
+    </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+    <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Complete assistance for your property journey.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">🏠</div>
+            <h3>Property Buying</h3>
+            <p>Assistance in finding suitable residential
+            and commercial properties according to your
+            requirements and budget.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🤝</div>
+            <h3>Property Selling</h3>
+            <p>Connect with prospective buyers and
+            receive assistance throughout the property
+            selling process.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📍</div>
+            <h3>Site Visit</h3>
+            <p>Arrange property visits so that you can
+            inspect and evaluate properties before
+            making a decision.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💰</div>
+            <h3>Finance Facilitation</h3>
+            <p>Assistance in exploring suitable property
+            financing options through relevant financial
+            institutions.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏦</div>
+            <h3>Banking Support</h3>
+            <p>Guidance and coordination for banking
+            formalities and documentation related to
+            property transactions.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📋</div>
+            <h3>Property Assistance</h3>
+            <p>Support with property-related coordination,
+            documentation guidance and transaction
+            facilitation.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="about">
+
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+        alt="Modern residential property">
+
+        <div>
+            <h2>About Havenize Infratech</h2>
+
+            <p>
+            Havenize Infratech Private Limited is a
+            real estate service company committed to
+            making property buying and selling
+            convenient and hassle-free.
+            </p>
+
+            <p>
+            We assist customers with property
+            identification, site visits, finance
+            facilitation and banking support.
+            Our focus is on transparent communication,
+            reliable assistance and customer satisfaction.
+            </p>
+
+            <a href="#contact" class="btn">Get In Touch</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why">
+    <h2>Why Choose Havenize?</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Customer Focus</h3>
+            <p>We understand your requirements and
+            work towards suitable property solutions.</p>
+        </div>
+
+        <div class="card">
+            <h3>Complete Assistance</h3>
+            <p>From site visits to finance facilitation,
+            we provide coordinated support.</p>
+        </div>
+
+        <div class="card">
+            <h3>Convenience</h3>
+            <p>We aim to make your property journey
+            simpler and more convenient.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Let's find the right property solution for you.</p>
+    </div>
+
+    <div class="contact-wrap">
+
+        <div class="contact-info">
+            <h3>Havenize Infratech Pvt. Limited</h3>
+
+            <p>📍 <strong>Address:</strong><br>
+            Shop No. 6, Shri Durga Complex,<br>
+            Vibhav Nagar, Agra, Uttar Pradesh, India.</p>
+
+            <p>📞 <strong>Phone:</strong><br>
+            <a href="tel:7055155311">7055155311</a></p>
+
+            <p>🏢 <strong>Business:</strong><br>
+            Property Buying & Selling<br>
+            Real Estate Assistance</p>
+
+            <a href="https://wa.me/917055155311"
+            class="btn">Chat on WhatsApp</a>
+        </div>
+
+        <form class="contact-form" onsubmit="sendEnquiry(event)">
+            <h3 style="margin-bottom:20px;color:#10243e">
+            Property Enquiry</h3>
+
+            <input type="text" id="name"
+            placeholder="Your Name" required>
+
+            <input type="tel" id="phone"
+            placeholder="Mobile Number" required>
+
+            <select id="requirement" required>
+                <option value="">I am interested in...</option>
+                <option>Buying a Property</option>
+                <option>Selling a Property</option>
+                <option>Site Visit</option>
+                <option>Finance Facilitation</option>
+                <option>Banking Support</option>
+            </select>
+
+            <textarea id="message"
+            placeholder="Tell us your requirements"></textarea>
+
+            <button type="submit" class="btn">
+            Submit Enquiry</button>
+        </form>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>HAVENIZE INFRATECH</h2>
+    <p>Private Limited | Real Estate Services</p>
+    <p>Shop No. 6, Shri Durga Complex, Vibhav Nagar, Agra</p>
+    <p>Contact: 7055155311</p>
+    <p>© 2026 Havenize Infratech Pvt. Limited.
+    All Rights Reserved.</p>
+</footer>
+
+<a href="https://wa.me/917055155311"
+class="whatsapp" target="_blank">
+    WhatsApp Us
+</a>
+
+<script>
+function sendEnquiry(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let requirement = document.getElementById("requirement").value;
+    let message = document.getElementById("message").value;
+
+    let text = `New Property Enquiry
+Name: ${name}
+Phone: ${phone}
+Requirement: ${requirement}
+Message: ${message}`;
+
+    let url = "https://wa.me/917055155311?text="
+              + encodeURIComponent(text);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
