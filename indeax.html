@@ -39,6 +39,20 @@ header {
     box-shadow: 0 2px 12px #00000012;
 }
 
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+    display: block;
+}
+
 .logo {
     font-size: 25px;
     font-weight: 800;
@@ -287,6 +301,7 @@ footer p {
 
 @media(max-width:850px) {
     header { flex-direction: column; gap: 15px; }
+    .brand-logo { width: 54px; height: 54px; }
     nav { text-align: center; }
     nav a { margin: 7px; display: inline-block; }
     .grid { grid-template-columns: repeat(2,1fr); }
@@ -295,6 +310,8 @@ footer p {
 
 @media(max-width:550px) {
     .grid { grid-template-columns: 1fr; }
+    .logo { font-size: 21px; }
+    .brand-logo { width: 48px; height: 48px; }
     section { padding: 55px 6%; }
     .hero { min-height: 520px; padding: 50px 7%; }
     .hero p { font-size: 16px; }
@@ -306,10 +323,13 @@ footer p {
 <body>
 
 <header>
-    <div class="logo">
-        HAVENIZE <span>INFRATECH</span>
-        <small>PRIVATE LIMITED</small>
-    </div>
+    <a class="brand" href="#home" aria-label="Havenize Infratech home">
+        <img class="brand-logo" src="channels4_profile.jpg" alt="Havenize Infratech logo">
+        <div class="logo">
+            HAVENIZE <span>INFRATECH</span>
+            <small>PRIVATE LIMITED</small>
+        </div>
+    </a>
 
     <nav>
         <a href="#home">Home</a>
